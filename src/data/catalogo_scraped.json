@@ -1,0 +1,209 @@
+{
+  "scraped_at": "2026-04-24T22:30:24.596Z",
+  "url": "https://www.rentamotorltda.com/nuestra-flota-de-vehiculos/",
+  "total": 15,
+  "vehiculos": [
+    {
+      "nombre": "RENAULT LOGAN",
+      "grupo": "Grupo B — Compacto",
+      "transmision": "Mecánico",
+      "pasajeros": 5,
+      "caracteristicas": [
+        "Eléctricos y polarizados Pantalla LCD"
+      ],
+      "precio": "Desde $110.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": [
+        "https://cdn-kbkbf.nitrocdn.com/UDnSkBuiDrlhLdLhYDSRqgFPshpFgoVZ/assets/images/optimized/rev-6c33316/www.rentamotorltda.com/wp-content/uploads/2023/09/max-RENAULT-LOGAN.png"
+      ]
+    },
+    {
+      "nombre": "RENAULT SANDERO",
+      "grupo": "Grupo B — Compacto",
+      "transmision": "Mecánico",
+      "pasajeros": 5,
+      "caracteristicas": [
+        "Eléctricos y polarizados Radio bluetooth"
+      ],
+      "precio": "Desde $110.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": [
+        "https://cdn-kbkbf.nitrocdn.com/UDnSkBuiDrlhLdLhYDSRqgFPshpFgoVZ/assets/images/optimized/rev-6c33316/www.rentamotorltda.com/wp-content/uploads/2023/09/max-RENAULT-SANDERO.png"
+      ]
+    },
+    {
+      "nombre": "CHEVROLET JOY",
+      "grupo": "Grupo B — Compacto",
+      "transmision": "Mecánico",
+      "pasajeros": 5,
+      "caracteristicas": [
+        "Eléctricos y polarizados Radio bluetooth"
+      ],
+      "precio": "Desde $110.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": [
+        "https://cdn-kbkbf.nitrocdn.com/UDnSkBuiDrlhLdLhYDSRqgFPshpFgoVZ/assets/images/optimized/rev-6c33316/www.rentamotorltda.com/wp-content/uploads/2023/09/max-CHEVROLET-JOY.png"
+      ]
+    },
+    {
+      "nombre": "NISSAN VERSA",
+      "grupo": "Grupo C — Automático",
+      "transmision": "Automático",
+      "pasajeros": 5,
+      "caracteristicas": [
+        "Eléctricos y polarizados Radio bluetooth"
+      ],
+      "precio": "Desde $130.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": [
+        "https://cdn-kbkbf.nitrocdn.com/UDnSkBuiDrlhLdLhYDSRqgFPshpFgoVZ/assets/images/optimized/rev-6c33316/www.rentamotorltda.com/wp-content/uploads/2023/09/max-NISSAN-VERSA.png"
+      ]
+    },
+    {
+      "nombre": "CHEVROLET ONIX",
+      "grupo": "Grupo C — Automático",
+      "transmision": "Automático",
+      "pasajeros": 5,
+      "caracteristicas": [
+        "Eléctricos y polarizados Pantalla TFT"
+      ],
+      "precio": "Desde $130.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": [
+        "https://cdn-kbkbf.nitrocdn.com/UDnSkBuiDrlhLdLhYDSRqgFPshpFgoVZ/assets/images/optimized/rev-6c33316/www.rentamotorltda.com/wp-content/uploads/2023/09/max-CHEVROLET-ONIX.png"
+      ]
+    },
+    {
+      "nombre": "MAZDA 2",
+      "grupo": "Grupo C — Automático",
+      "transmision": "Automático",
+      "pasajeros": 5,
+      "caracteristicas": [
+        "Eléctricos y polarizados Pantalla TFT"
+      ],
+      "precio": "Desde $130.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": []
+    },
+    {
+      "nombre": "CHEVROLET TRACKER",
+      "grupo": "Grupo D — SUV Compacta",
+      "transmision": "Tracción 4x4 Automática",
+      "pasajeros": 5,
+      "caracteristicas": [
+        "Eléctricos y polarizados Pantalla TFT Sunroof"
+      ],
+      "precio": "Desde $170.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": [
+        "https://cdn-kbkbf.nitrocdn.com/UDnSkBuiDrlhLdLhYDSRqgFPshpFgoVZ/assets/images/optimized/rev-6c33316/www.rentamotorltda.com/wp-content/uploads/2023/09/max-CHEVROLET-TRACKER.png"
+      ]
+    },
+    {
+      "nombre": "NISSAN QASHQAI",
+      "grupo": "Grupo D — SUV Compacta",
+      "transmision": "Consultar",
+      "pasajeros": 5,
+      "caracteristicas": [
+        "Eléctricos y polarizados Pantalla TFT Sunroof"
+      ],
+      "precio": "Desde $170.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": []
+    },
+    {
+      "nombre": "RENAULT DUSTER",
+      "grupo": "Grupo D — SUV Compacta",
+      "transmision": "Automática",
+      "pasajeros": 5,
+      "caracteristicas": [
+        "Eléctricos y polarizados Pantalla TFT"
+      ],
+      "precio": "Desde $170.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": [
+        "https://cdn-kbkbf.nitrocdn.com/UDnSkBuiDrlhLdLhYDSRqgFPshpFgoVZ/assets/images/optimized/rev-6c33316/www.rentamotorltda.com/wp-content/uploads/2023/09/max-RENAULT-DUSTER.png"
+      ]
+    },
+    {
+      "nombre": "MAZDA CX5",
+      "grupo": "Grupo D — SUV Compacta",
+      "transmision": "Automático",
+      "pasajeros": 5,
+      "caracteristicas": [
+        "Eléctricos y polarizados Pantalla TFT Sunroof"
+      ],
+      "precio": "Desde $170.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": [
+        "https://cdn-kbkbf.nitrocdn.com/UDnSkBuiDrlhLdLhYDSRqgFPshpFgoVZ/assets/images/optimized/rev-6c33316/www.rentamotorltda.com/wp-content/uploads/2023/09/max-MAZDA-CX5.png"
+      ]
+    },
+    {
+      "nombre": "CHEVROLET CAPTIVA",
+      "grupo": "Grupo E — SUV 7 pax",
+      "transmision": "Consultar",
+      "pasajeros": 7,
+      "caracteristicas": [
+        "Eléctricos y polarizados Pantalla TFT Sunroof"
+      ],
+      "precio": "Desde $220.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": [
+        "https://cdn-kbkbf.nitrocdn.com/UDnSkBuiDrlhLdLhYDSRqgFPshpFgoVZ/assets/images/optimized/rev-6c33316/www.rentamotorltda.com/wp-content/uploads/2023/09/CHEVROLET-CAPTIVA.webp"
+      ]
+    },
+    {
+      "nombre": "MITSUBISHI MONTERO",
+      "grupo": "Grupo E — SUV 7 pax",
+      "transmision": "Automática",
+      "pasajeros": 7,
+      "caracteristicas": [
+        "Eléctricos y polarizados Pantalla TFT Sunroof"
+      ],
+      "precio": "Desde $220.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": []
+    },
+    {
+      "nombre": "TOYOTA FORTUNER",
+      "grupo": "Grupo E — SUV 7 pax",
+      "transmision": "Automática",
+      "pasajeros": 7,
+      "caracteristicas": [
+        "Eléctricos y polarizados Full Equipo"
+      ],
+      "precio": "Desde $220.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": [
+        "https://cdn-kbkbf.nitrocdn.com/UDnSkBuiDrlhLdLhYDSRqgFPshpFgoVZ/assets/images/optimized/rev-6c33316/www.rentamotorltda.com/wp-content/uploads/2023/09/max-TOYOTA-FORTUNER.png"
+      ]
+    },
+    {
+      "nombre": "TOYOTA TXL",
+      "grupo": "Grupo E — SUV 7 pax",
+      "transmision": "Consultar",
+      "pasajeros": 7,
+      "caracteristicas": [
+        "Eléctricos y polarizados Full Equipo"
+      ],
+      "precio": "Desde $220.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": []
+    },
+    {
+      "nombre": "TOYOTA RUNNER",
+      "grupo": "Grupo E — SUV 7 pax",
+      "transmision": "Automático",
+      "pasajeros": 7,
+      "caracteristicas": [
+        "Eléctricos y polarizados Full Equipo"
+      ],
+      "precio": "Desde $220.000 COP/día",
+      "disponibilidad": "Consultar disponibilidad",
+      "imagenes": [
+        "https://cdn-kbkbf.nitrocdn.com/UDnSkBuiDrlhLdLhYDSRqgFPshpFgoVZ/assets/images/optimized/rev-6c33316/www.rentamotorltda.com/wp-content/uploads/2023/09/max-TOYOTA-RUNNER.png"
+      ]
+    }
+  ]
+}

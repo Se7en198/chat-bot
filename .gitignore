@@ -1,0 +1,20 @@
+node_modules/
+
+# Variables de entorno — NUNCA al repositorio
+.env
+clients/**/.env
+
+# Credenciales Google — NUNCA al repositorio
+credentials.json
+
+# Sesión de WhatsApp (pesada, específica de cada servidor)
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

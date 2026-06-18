@@ -1,0 +1,45 @@
+{
+  "id": "rentamotor",
+  "nombre": "Renta Motor Ltda",
+  "url": "https://www.rentamotorltda.com/",
+  "whatsapp_phone": "COMPLETAR",
+  "horario": "Lunes-Sábado 8:00am-6:00pm",
+  "imagenes_count": 0,
+  "created_at": "2026-04-24",
+  "info_extraida": {
+    "nombre_empresa": "Renta Motor Ltda",
+    "descripcion": "Rentadora de autos con 30 años de experiencia en Cali, Colombia. Ofrecemos alquiler de automóviles y camionetas gama alta, media y económica con una de las mejores flotas de la ciudad.",
+    "slogan": "30 años prestando un servicio de calidad",
+    "tono": "amigable, cercano y profesional",
+    "direccion": "AV 6 N #42-58, Barrio La Flora, Santiago de Cali - Colombia",
+    "telefono": "+57 316 6203384 / (602) 403 80283 / +57 318 6495952",
+    "email": "",
+    "horario": "8:00am a 6:00pm",
+    "palabras_clave_marca": ["Renta Motor", "alquiler", "rentadora", "Cali", "flota", "vehículos"],
+    "servicios": [
+      "Alquiler de vehículos económicos, compactos y SUV",
+      "Asistencia 24/7 y grúa a nivel nacional",
+      "Cobertura de seguros para carros en alquiler",
+      "Mantenimiento y chequeos constantes"
+    ],
+    "requisitos": [
+      "Documento de Identidad: Cédula o Pasaporte",
+      "Licencia de Conducir Nacional o Internacional",
+      "Tarjeta de Crédito"
+    ],
+    "catalogo": [
+      "Grupo A (Económico): Renault Kwid, Kia Picanto — Desde $90.000/día",
+      "Grupo B (Compacto Manual): Renault Logan, Renault Sandero, Chevrolet Joy — Desde $110.000/día",
+      "Grupo C (Automático): Nissan Versa, Chevrolet Onix, Mazda 2 — Desde $130.000/día",
+      "Grupo D (SUV Compacta): Chevrolet Tracker, Nissan Qashqai, Renault Duster, Mazda CX5 — Desde $170.000/día",
+      "Grupo E (SUV 7 pax): Chevrolet Captiva, Mitsubishi Montero, Toyota Fortuner, Toyota TXL, Toyota 4Runner — Desde $220.000/día"
+    ],
+    "precios": [
+      "Grupo A (Económico): Desde $90.000/día",
+      "Grupo B (Compacto Manual): Desde $110.000/día",
+      "Grupo C (Automático): Desde $130.000/día",
+      "Grupo D (SUV Compacta): Desde $170.000/día",
+      "Grupo E (SUV 7 pax): Desde $220.000/día"
+    ]
+  }
+}
