@@ -134,10 +134,17 @@ clients/
 
 ## Comandos
 ```bash
+npm install                                        # Instalar dependencias (primera vez)
+npm test                                           # Correr la suite de pruebas (node:test, sin red)
 npm start                                          # Producción (conecta WhatsApp real)
 node scripts/setup-cliente.js                      # Onboarding cliente nuevo
 node scripts/scraper-imagenes.js <url> <carpeta>   # Scraping de imágenes standalone
 ```
+
+## Para el equipo — cómo probar localmente
+1. `npm install`
+2. `npm test` → 30 pruebas de la lógica de seguridad, reservas, fechas y escalado (no requiere WhatsApp ni API key).
+3. Para probar el bot real: copiar `.env.example` a `.env`, completar `ANTHROPIC_API_KEY` y `ADVISOR_PHONE`, luego `npm start` y escanear el QR. (Sin `credentials.json` el bot funciona pero no registra en Sheets.)
 
 ## Para lanzar en producción (VPS Contabo)
 1. Correr `bash scripts/vps-setup.sh` en el VPS (instala Node 20, deps Chromium, PM2)

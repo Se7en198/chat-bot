@@ -211,4 +211,4 @@ function resetConversacion(idUsuario) {
   estados.delete(idUsuario);
 }
 
-module.exports = { procesarRegistro, marcarEscalado, resetConversacion, obtenerEstado, extraerDatos, parsearFecha, calcularFechasReserva };
+module.exports = { procesarRegistro, marcarEscalado, resetConversacion, obtenerEstado, extraerDatos, parsearFecha, calcularFechasReserva, detectarResumenFinal };

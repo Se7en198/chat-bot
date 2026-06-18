@@ -2,6 +2,20 @@
 
 Registro de cambios del bot de WhatsApp.
 
+## Mejoras de operación y calidad
+
+### Healthcheck de conexión
+- `whatsapp.js`: avisa por WhatsApp al asesor cuando el bot arranca ("🟢 Bot en línea") o se reconecta ("🟢 Bot reconectado"); auditoría `WA_READY` / `WA_DISCONNECTED`; heartbeat cada 10 min que registra el estado de conexión. (Estando caído no puede notificar por WhatsApp; eso queda en logs.)
+
+### Deduplicación de mensajes
+- `whatsapp.js`: ignora mensajes con el mismo ID dentro de 10 min, para no responder ni registrar reservas dos veces tras una reconexión de WhatsApp.
+
+### Tests automatizados (`npm test`)
+- Suite con `node:test` (sin dependencias nuevas): 30 tests sobre seguridad (anti-inyección, rate limit, autorización del asesor), validación de reservas, extracción de cédula/fechas, escalado `[ESCALAR]` y catálogo/imágenes.
+- `guardrails.js`: el `setInterval` de rate-limit ahora usa `.unref()` (para que los tests cierren limpio); igual los nuevos intervals de healthcheck y deduplicación.
+- Seguridad: ampliado el patrón anti-inyección para atrapar "ignore all previous instructions" (varias palabras intermedias), antes no se detectaba.
+- Exportadas `validarDatosReserva` (sheets.js) y `detectarResumenFinal` (conversationManager.js) para poder testearlas.
+
 ## [No publicado] — Preparación para producción
 
 ### Despliegue (VPS Contabo)

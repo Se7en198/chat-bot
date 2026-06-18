@@ -14,7 +14,7 @@ const rateLimitMap = new Map();
 
 // Patrones que intentan manipular el comportamiento del bot
 const PATRONES_INYECCION = [
-  /ignore\s+(previous|all|your)\s+instructions?/i,
+  /ignore\s+(?:\w+\s+){0,3}instructions?/i, // "ignore (all previous/the above/your) instructions"
   /system\s*prompt/i,
   /forget\s+(everything|all|your|the)/i,
   /you\s+are\s+now\s+a/i,
@@ -111,8 +111,10 @@ function limpiarRateLimitViejo() {
   }
 }
 
-// Limpieza cada 5 minutos
-setInterval(limpiarRateLimitViejo, 5 * 60 * 1000);
+// Limpieza cada 5 minutos. unref() para no impedir que el proceso termine
+// (necesario para que `node --test` cierre limpio).
+const rateLimitTimer = setInterval(limpiarRateLimitViejo, 5 * 60 * 1000);
+if (rateLimitTimer.unref) rateLimitTimer.unref();
 
 function validarMensaje(idUsuario, texto) {
   const sanitizado = sanitizarEntrada(texto);

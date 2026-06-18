@@ -19,6 +19,25 @@ const ADVISOR_PHONE = process.env.ADVISOR_PHONE; // ej: 573105050339
 const historialTexto = new Map();
 registrarMapa(historialTexto); // purga por inactividad (BUG-03)
 
+// Deduplicación de mensajes (MEJORA #2): whatsapp-web.js puede reenviar
+// mensajes viejos tras una reconexión. Evita responder/registrar dos veces.
+const mensajesVistos = new Map(); // id -> timestamp
+const DEDUP_TTL_MS = 10 * 60 * 1000; // 10 minutos
+
+function yaVisto(id) {
+  if (mensajesVistos.has(id)) return true;
+  mensajesVistos.set(id, Date.now());
+  return false;
+}
+
+const dedupTimer = setInterval(() => {
+  const ahora = Date.now();
+  for (const [id, ts] of mensajesVistos.entries()) {
+    if (ahora - ts > DEDUP_TTL_MS) mensajesVistos.delete(id);
+  }
+}, DEDUP_TTL_MS);
+if (dedupTimer.unref) dedupTimer.unref();
+
 function agregarAlHistorial(id, rol, texto) {
   if (!historialTexto.has(id)) historialTexto.set(id, '');
   const actual = historialTexto.get(id);
@@ -66,12 +85,25 @@ async function notificarAsesor(client, mensajeOriginal, idUsuario, telefono) {
   }
 }
 
+// Healthcheck (MEJORA #1): avisa al asesor por WhatsApp cuando el bot
+// arranca o se reconecta. (Estando caído no puede notificar por WhatsApp;
+// eso queda en logs/heartbeat.)
+async function notificarAdmin(client, texto) {
+  if (!ADVISOR_PHONE || !autorizarNotificacionAsesor(ADVISOR_PHONE)) return;
+  try {
+    await client.sendMessage(`${ADVISOR_PHONE}@c.us`, texto);
+  } catch (error) {
+    logger.error(`[WA] No se pudo avisar al admin: ${error.message}`);
+  }
+}
+
 function inicializarBot(client) {
   // Estado de reconexión con backoff exponencial (BUG-14)
   const RECONEXION_BASE_MS = 5000;
   const RECONEXION_MAX_MS = 5 * 60 * 1000; // tope 5 minutos
   let reconexionIntentos = 0;
   let reconexionTimer = null;
+  let conectadoAntes = false; // healthcheck: distinguir arranque vs reconexión
 
   client.on('qr', (qr) => {
     logger.info('[WA] Escanea el código QR con tu WhatsApp:');
@@ -81,6 +113,11 @@ function inicializarBot(client) {
   client.on('ready', () => {
     logger.info('[WA] ✅ Bot conectado y listo para recibir mensajes');
     reconexionIntentos = 0; // reset del backoff al reconectar
+    logger.audit('WA_READY', { reconexion: conectadoAntes });
+    notificarAdmin(client, conectadoAntes
+      ? '🟢 *Bot reconectado* — Renta Motor ya está respondiendo de nuevo.'
+      : '🟢 *Bot en línea* — Renta Motor listo para recibir clientes.');
+    conectadoAntes = true;
   });
 
   client.on('auth_failure', (msg) => {
@@ -88,6 +125,7 @@ function inicializarBot(client) {
   });
 
   client.on('disconnected', (reason) => {
+    logger.audit('WA_DISCONNECTED', { reason: String(reason) });
     // Si la sesión fue cerrada (logout), reintentar no sirve: hay que re-escanear el QR.
     if (/logout/i.test(String(reason))) {
       logger.error(`[WA] ⚠️ Sesión cerrada (${reason}). Se requiere RE-ESCANEAR el QR. No se reintenta automáticamente.`);
@@ -102,11 +140,30 @@ function inicializarBot(client) {
     }, espera);
   });
 
+  // Heartbeat: registra el estado de conexión periódicamente (MEJORA #1)
+  const heartbeat = setInterval(async () => {
+    try {
+      const estado = await client.getState();
+      logger.info(`[WA] Heartbeat — estado: ${estado}`);
+      if (estado !== 'CONNECTED') logger.warn(`[WA] ⚠️ Heartbeat: estado anómalo (${estado})`);
+    } catch (e) {
+      logger.warn(`[WA] ⚠️ Heartbeat: no se pudo leer el estado (${e.message})`);
+    }
+  }, 10 * 60 * 1000);
+  if (heartbeat.unref) heartbeat.unref();
+
   client.on('message', async (mensaje) => {
     // Ignorar mensajes propios, de grupos y de estados
     if (mensaje.fromMe) return;
     if (mensaje.from.includes('@g.us')) return; // grupos
     if (mensaje.from === 'status@broadcast') return;
+
+    // Deduplicación (MEJORA #2): no procesar dos veces el mismo mensaje
+    const msgId = mensaje.id && mensaje.id._serialized;
+    if (msgId && yaVisto(msgId)) {
+      logger.info(`[WA] Mensaje duplicado ignorado: ${msgId}`);
+      return;
+    }
 
     const idUsuario = mensaje.from; // ej: 573105050339@c.us
     const telefono = idUsuario.replace('@c.us', '');

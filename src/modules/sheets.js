@@ -163,4 +163,4 @@ async function registrarCita(datos) {
   }
 }
 
-module.exports = { inicializarSheets, registrarReserva, registrarCita };
+module.exports = { inicializarSheets, registrarReserva, registrarCita, validarDatosReserva };
